@@ -2378,7 +2378,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const rnd=n=>Array.from({length:n},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
 const ICON=['<path d="M20 3l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 16l13-1z"/>','<path d="M17 3h6v5h-6z"/><circle cx="20" cy="23" r="15"/>','<path d="M20 2l9 12h-5l8 10h-6l9 10H5l9-10H8l8-10h-5zM17 34h6v5h-6z"/>','<path d="M3 13h15v7H3zM22 13h15v7H22zM5 23h13v14H5zM22 23h13v14H22zM20 12C8 10 9 1 14 3c4 1 6 9 6 9s2-8 6-9c5-2 6 7-6 9z"/>'].map(p=>`<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">${p}</svg>`);
 const SCENE=`<svg class="scene" viewBox="0 0 800 330" role="img" aria-label="Un sapin entouré de cadeaux"><circle cx="400" cy="190" r="185" fill="#c4203c"/><ellipse cx="400" cy="318" rx="370" ry="16" fill="#7c0a1f"/><path d="M382 270h36v45h-36z" fill="#5b2a1a"/><path d="M400 20C375 80 335 105 318 122c18 3 30 0 38-4-22 38-54 60-78 72 22 5 40 2 56-4-22 42-60 72-92 88 90 28 226 28 316 0-32-16-70-46-92-88 16 6 34 9 56 4-24-12-56-34-78-72 8 4 20 7 38 4C465 105 425 80 400 20z" fill="#0f5a3c"/><path d="M400 20c25 60 65 85 82 102-18 3-30 0-38-4 22 38 54 60 78 72-22 5-40 2-56-4 22 42 60 72 92 88-45 14-101 21-158 21 40-70 50-170 0-275z" fill="#0a4730"/><path d="M400 0l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="#ffd23f"/><path d="M345 128c40 22 80 18 112-6M300 205c60 34 140 32 202-6" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><g fill="#ffc9c4"><circle cx="372" cy="166" r="12"/><circle cx="470" cy="242" r="14"/><circle cx="300" cy="254" r="13"/></g><g fill="#fff8ee"><circle cx="432" cy="175" r="12"/><circle cx="385" cy="250" r="14"/><circle cx="528" cy="262" r="10"/></g><path d="M120 222h150v96H120z" fill="#1c4f9c"/><path d="M230 222h40v96h-40z" fill="#153d7a"/><path d="M182 222h22v96h-22zM193 222c-60-8-46-52-18-42 18 6 18 42 18 42s4-36 22-42c28-10 38 34-22 42z" fill="#ffd23f"/><path d="M540 248h110v70H540z" fill="#fff8ee"/><path d="M620 248h30v70h-30z" fill="#ecd6c2"/><path d="M584 248h18v70h-18zM593 248c-44-6-34-40-13-32 13 5 13 32 13 32s3-27 16-32c21-8 28 26-16 32z" fill="#0f5a3c"/><path d="M640 276h84v42h-84z" fill="#e0641b"/><path d="M675 276h14v42h-14z" fill="#fff8ee"/></svg>`;
-const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|un|une|des|du|de|en|the) /,'');
+const norm=s=>String(s).replace(/œ/gi,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|un|une|des|du|de|en|the) /,'');
 const near=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i]&&i<a.length)i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)};
 let pics={},pv=0,onPic=()=>{},onUp=()=>{};
 const gotPic=(id,v)=>{if(!/^[A-Z]{10}$/.test(id)||v&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{1,40000}$/.test(v)||(pics[id]||'')===(v||''))return;pics[id]=v||'';pv++;onPic()};
@@ -2899,12 +2899,77 @@ uniq('Citez un fruit rouge que les autres joueurs ne diront pas'),
 uniq('Citez une épice ou une herbe aromatique que les autres joueurs ne diront pas')
 ].map(q=>({...q,cat:'Végétal'})));
 DEF.push(...DEF3);
+// Lot 4
+const VF=(q,vrai)=>Q('Vrai ou faux ? '+q,['Vrai','Faux'],vrai?0:1);
+const DEF4=[
+M('Quel est l’os le plus long du corps humain ?','Le fémur','Le tibia','L’humérus','Le radius'),
+M('Où se trouve le plus petit os du corps humain ?','Dans l’oreille','Dans le nez','Dans le petit orteil','Dans le poignet'),
+M('Quel est l’organe le plus étendu du corps humain ?','La peau','Le foie','Les poumons','Le cerveau'),
+M('Combien de dents a un adulte, dents de sagesse comprises ?','32','28','30','36'),
+M('Combien de dents de lait a un enfant ?','20','16','24','28'),
+M('Combien de cavités a le cœur humain ?','4','2','3','6'),
+M('Combien de côtes a normalement un être humain ?','24','12','18','30'),
+M('Combien de vertèbres a normalement le cou humain ?','7','5','9','12'),
+M('Combien de chromosomes contient normalement une cellule humaine ?','46','23','32','64'),
+M('Environ combien de litres de sang a un adulte ?','5 litres','2 litres','10 litres','15 litres'),
+M('Environ combien pèse le cerveau d’un adulte ?','1,4 kg','400 g','3 kg','5 kg'),
+M('Environ combien mesure l’intestin grêle d’un adulte ?','6 mètres','60 centimètres','2 mètres','25 mètres'),
+M('Environ combien de fois par minute bat le cœur d’un adulte au repos ?','Entre 60 et 100 fois','Entre 10 et 30 fois','Entre 120 et 160 fois','Entre 180 et 220 fois'),
+M('De combien poussent les cheveux en un mois, en moyenne ?','Environ 1 cm','Environ 1 mm','Environ 5 cm','Environ 10 cm'),
+M('Quel organe pompe le sang ?','Le cœur','Le foie','Les poumons','La rate'),
+M('Quel organe filtre le sang et fabrique l’urine ?','Les reins','Le foie','La vessie','L’estomac'),
+M('Quel organe fabrique l’insuline ?','Le pancréas','Le foie','La rate','Le rein'),
+M('Quel organe fabrique la bile ?','Le foie','L’estomac','Le pancréas','Le côlon'),
+M('Quelles cellules transportent l’oxygène dans le sang ?','Les globules rouges','Les globules blancs','Les plaquettes','Les neurones'),
+M('Quelles cellules défendent le corps contre les microbes ?','Les globules blancs','Les globules rouges','Les plaquettes','Les cellules de la peau'),
+M('Qu’est-ce qui aide le sang à coaguler quand on se coupe ?','Les plaquettes','Les hormones','Les neurones','La salive'),
+M('Quelle partie de l’œil lui donne sa couleur ?','L’iris','La pupille','La rétine','La cornée'),
+M('Quelle est la substance la plus dure du corps humain ?','L’émail des dents','L’os du crâne','L’ongle','Le cartilage'),
+M('Quel muscle se contracte brusquement quand on a le hoquet ?','Le diaphragme','Le biceps','Le cœur','La langue'),
+M('Quel est le plus gros muscle du corps humain ?','Le grand fessier','Le biceps','Le mollet','Le pectoral'),
+M('Où se trouve la rotule ?','Au genou','Au coude','À l’épaule','À la cheville'),
+M('Où se trouve la clavicule ?','Entre le cou et l’épaule','Dans la jambe','Dans la main','Dans le bassin'),
+M('Quel tendon célèbre se trouve à l’arrière de la cheville ?','Le tendon d’Achille','Le tendon d’Hercule','Le tendon d’Ulysse','Le tendon d’Hector'),
+M('Quelle vitamine la peau fabrique-t-elle grâce au soleil ?','La vitamine D','La vitamine C','La vitamine A','La vitamine K'),
+M('Quelle vitamine manquait aux marins atteints du scorbut ?','La vitamine C','La vitamine D','La vitamine A','La vitamine E'),
+M('Quel groupe sanguin est appelé « donneur universel » de globules rouges ?','O négatif','AB positif','A positif','B négatif'),
+M('Que soigne un cardiologue ?','Le cœur','La peau','Les yeux','Les os'),
+M('Que soigne un dermatologue ?','La peau','Les dents','Le cœur','Les oreilles'),
+M('Que soigne un ORL ?','Le nez, la gorge et les oreilles','Les yeux','Les pieds','Les os'),
+M('Quel médecin soigne spécialement les enfants ?','Le pédiatre','Le gériatre','Le podologue','Le radiologue'),
+M('Qui a découvert la pénicilline ?','Alexander Fleming','Louis Pasteur','Marie Curie','Robert Koch'),
+M('Contre quelle maladie Louis Pasteur a-t-il mis au point un vaccin en 1885 ?','La rage','La grippe','La rougeole','La varicelle'),
+M('Quelle maladie humaine a été totalement éradiquée grâce à la vaccination ?','La variole','La rougeole','La grippe','La rage'),
+M('Quel médecin français a inventé le stéthoscope ?','René Laennec','Louis Pasteur','Ambroise Paré','Claude Bernard'),
+M('Qui a découvert les rayons X ?','Wilhelm Röntgen','Marie Curie','Albert Einstein','Thomas Edison'),
+M('Quel serment célèbre est associé aux médecins ?','Le serment d’Hippocrate','Le serment d’Aristote','Le serment de Socrate','Le serment d’Archimède'),
+M('Quel numéro appelle-t-on en France pour joindre le SAMU ?','15','17','18','19'),
+M('Quel est le numéro d’urgence valable dans toute l’Union européenne ?','112','115','911','999'),
+num('En quelle année a eu lieu la première greffe du cœur d’humain à humain ?','1967'),
+num('En quelle année Fleming a-t-il découvert la pénicilline ?','1928'),
+VF('Un bébé a plus d’os qu’un adulte.',true),
+VF('Les vrais jumeaux ont exactement les mêmes empreintes digitales.',false),
+VF('Les ongles continuent de pousser après la mort.',false),
+VF('On n’utilise que 10 % de son cerveau.',false),
+VF('Le poumon gauche est un peu plus petit que le droit.',true),
+VF('On est un peu plus grand le matin que le soir.',true),
+VF('Le foie peut se régénérer en partie.',true),
+txt('Comment s’appelle la peur des araignées ?','Arachnophobie'),
+txt('Comment s’appelle le conduit qui mène les aliments de la bouche à l’estomac ?','Œsophage; oesophage; esophage'),
+uniq('Citez un os du corps humain que les autres joueurs ne diront pas'),
+uniq('Citez un organe que les autres joueurs ne diront pas'),
+uniq('Citez un muscle que les autres joueurs ne diront pas'),
+uniq('Citez une spécialité de médecin que les autres joueurs ne diront pas'),
+uniq('Citez une partie du visage que les autres joueurs ne diront pas'),
+txt('Qui ferait le meilleur médecin de la famille ?','')
+].map(q=>({...q,cat:'Corps humain et médecine'}));
+DEF.push(...DEF4);
 function host(){
- const H=load('qz-host2',null)||{room:rnd(5),title:'Quiz de Noël',speed:true,mode:'theme',max:20,played:[],skip:[],dv:3,qs:DEF,pl:{},g:{ph:'edit',i:-1}};
+ const H=load('qz-host2',null)||{room:rnd(5),title:'Quiz de Noël',speed:true,mode:'theme',max:20,played:[],skip:[],dv:4,qs:DEF,pl:{},g:{ph:'edit',i:-1}};
  H.past??=[];
- if((H.dv||1)<3){ // quiz déjà enregistré : on garde les réglages et les questions perso, on ajoute les lots manquants
+ if((H.dv||1)<4){ // quiz déjà enregistré : on garde les réglages et les questions perso, on ajoute les lots manquants
   const old=H.qs.find(q=>q.q==='Citez un Pokémon, différent des autres joueurs');if(old&&(H.dv||1)<2){old.q=DEF2.find(q=>q.cat==='Pokémon').q;old.cat='Pokémon'}
-  const have=new Set(H.qs.map(q=>q.q));H.qs.push(...[...((H.dv||1)<2?DEF2:[]),...DEF3].filter(q=>!have.has(q.q)));H.dv=3;store('qz-host2',H)}
+  const have=new Set(H.qs.map(q=>q.q));H.qs.push(...[...((H.dv||1)<2?DEF2:[]),...((H.dv||1)<3?DEF3:[]),...DEF4].filter(q=>!have.has(q.q)));H.dv=4;store('qz-host2',H)}
  const save=()=>store('qz-host2',H),g=()=>H.g,topic=T(H.room)+'/s';let key='',dirty=false,peek=false,open=-1,filt='',since=Date.now(),v=0;
  const cur=()=>H.qs[g().i],dup=a=>Object.values(g().ans).filter(b=>b.a.o==null&&near(norm(b.a.t),norm(a.t))).length>1,gap=(q,a)=>Math.abs(parseFloat(String(a.t).replace(',','.').replace(/[^\d.-]/g,''))-parseFloat(q.a)),ok=(q,a)=>{if(a.o!=null)return a.o===q.c;const n=norm(a.t);if(q.k==='num')return gap(q,a)===0;if(q.k==='uniq')return (g().ok[n]??true)&&!dup(a);if(n in g().ok)return g().ok[n];return [...q.a.split(';'),q.k==='mix'?q.o[q.c]||'':''].map(norm).some(x=>x&&near(x,n))};
  const score=()=>{const q=cur();for(const p of Object.values(H.pl)){const a=g().ans[p.id];p.h[g().i]=a&&q.k==='num'?Math.max(0,1000-200*gap(q,a.a))||0:a&&q.k==='uniq'?(ok(q,a.a)?1000:0):a&&ok(q,a.a)?(H.speed?500+Math.round(500*(1-Math.min(1,a.ms/(g().dur*1000)))):1000):0}};
