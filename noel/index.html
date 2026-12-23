@@ -45,6 +45,9 @@ main{width:min(100%,860px);margin:auto;padding:20px 16px 130px;display:grid;gap:
 .opt.sel{outline:5px solid var(--gold);outline-offset:0}.opt.no{opacity:.42}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--deep);border-radius:99px;padding:6px 14px;font-weight:700;overflow-wrap:anywhere}.chip.ok{background:var(--gold);color:var(--ink)}
 .chip button{min-height:32px;min-width:32px;padding:0;background:none;margin-right:-8px}
+.av{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--ink);font-weight:900;overflow:hidden;vertical-align:middle}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.m{width:48px;height:48px;font-size:22px}.av.xl{width:min(46vw,190px);height:min(46vw,190px);font-size:80px;border:6px solid var(--gold);justify-self:center}
+.chip:has(.av){padding-left:6px;display:inline-flex;align-items:center;gap:8px}.rank li .av{flex:none}
+.pick{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#cv{width:130px;height:130px;border-radius:50%;touch-action:none;cursor:grab;background:var(--pink);flex:none}.pick label.b{display:inline-flex;align-items:center;min-height:48px;border-radius:14px;padding:10px 18px;font-weight:900;cursor:pointer;background:#f1dfd0}.pick input[type=file]{position:absolute;opacity:0;width:1px;min-height:1px;height:1px;padding:0}.pick input[type=file]:focus-visible+label{outline:3px solid var(--fir)}input[type=range]{padding:0;border:0;accent-color:var(--fir);background:none}
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rank li{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:14px;padding:10px 16px;font-size:19px;font-weight:700}
 .rank li span{flex:1;overflow-wrap:anywhere}.rank li:first-child{background:var(--gold);color:var(--ink);font-size:24px}.rank .me{outline:3px solid var(--paper)}.rank small{font-weight:700}
@@ -55,7 +58,7 @@ details.paper{padding:0;gap:0}summary{padding:14px 18px;font-weight:900;cursor:p
 label.f{display:grid;gap:4px;font-weight:700;font-size:15px}
 .paper button:not(.go){background:#f1dfd0;color:var(--ink)}
 .opt b.n{font-size:24px}
-@media(min-width:900px){.tv main{width:min(100%,1180px);padding-block:36px}.tv h2{font-size:58px}.tv h1{font-size:72px}.tv .top{font-size:24px}.tv .opt{min-height:112px;font-size:34px}.tv .opt svg{width:52px;height:52px}.tv .opt b.n{font-size:40px}.tv .time{zoom:1.5}.tv .chip{font-size:24px}.tv .rank li{font-size:28px}}
+@media(min-width:900px){.tv main{width:min(100%,1180px);padding-block:36px}.tv h2{font-size:58px}.tv h1{font-size:72px}.tv .top{font-size:24px}.tv .opt{min-height:112px;font-size:34px}.tv .opt svg{width:52px;height:52px}.tv .opt b.n{font-size:40px}.tv .time{zoom:1.5}.tv .chip{font-size:24px}.tv .av{width:58px;height:58px;font-size:28px}.tv .av.xl{width:260px;height:260px;font-size:110px}.tv .rank li{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
 <script src="../firebase-config.js"></script>
@@ -2377,10 +2380,14 @@ const ICON=['<path d="M20 3l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 16l13-1z"/>','<
 const SCENE=`<svg class="scene" viewBox="0 0 800 330" role="img" aria-label="Un sapin entouré de cadeaux"><circle cx="400" cy="190" r="185" fill="#c4203c"/><ellipse cx="400" cy="318" rx="370" ry="16" fill="#7c0a1f"/><path d="M382 270h36v45h-36z" fill="#5b2a1a"/><path d="M400 20C375 80 335 105 318 122c18 3 30 0 38-4-22 38-54 60-78 72 22 5 40 2 56-4-22 42-60 72-92 88 90 28 226 28 316 0-32-16-70-46-92-88 16 6 34 9 56 4-24-12-56-34-78-72 8 4 20 7 38 4C465 105 425 80 400 20z" fill="#0f5a3c"/><path d="M400 20c25 60 65 85 82 102-18 3-30 0-38-4 22 38 54 60 78 72-22 5-40 2-56-4 22 42 60 72 92 88-45 14-101 21-158 21 40-70 50-170 0-275z" fill="#0a4730"/><path d="M400 0l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="#ffd23f"/><path d="M345 128c40 22 80 18 112-6M300 205c60 34 140 32 202-6" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><g fill="#ffc9c4"><circle cx="372" cy="166" r="12"/><circle cx="470" cy="242" r="14"/><circle cx="300" cy="254" r="13"/></g><g fill="#fff8ee"><circle cx="432" cy="175" r="12"/><circle cx="385" cy="250" r="14"/><circle cx="528" cy="262" r="10"/></g><path d="M120 222h150v96H120z" fill="#1c4f9c"/><path d="M230 222h40v96h-40z" fill="#153d7a"/><path d="M182 222h22v96h-22zM193 222c-60-8-46-52-18-42 18 6 18 42 18 42s4-36 22-42c28-10 38 34-22 42z" fill="#ffd23f"/><path d="M540 248h110v70H540z" fill="#fff8ee"/><path d="M620 248h30v70h-30z" fill="#ecd6c2"/><path d="M584 248h18v70h-18zM593 248c-44-6-34-40-13-32 13 5 13 32 13 32s3-27 16-32c21-8 28 26-16 32z" fill="#0f5a3c"/><path d="M640 276h84v42h-84z" fill="#e0641b"/><path d="M675 276h14v42h-14z" fill="#fff8ee"/></svg>`;
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|un|une|des|du|de|en|the) /,'');
 const near=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i]&&i<a.length)i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)};
+let pics={},pv=0,onPic=()=>{},onUp=()=>{};
+const gotPic=(id,v)=>{if(!/^[A-Z]{10}$/.test(id)||v&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{1,40000}$/.test(v)||(pics[id]||'')===(v||''))return;pics[id]=v||'';pv++;onPic()};
+const av=(id,n,c='')=>`<span class="av ${c}">${pics[id]?`<img src="${pics[id]}" alt="">`:esc([...String(n||'?')][0].toUpperCase())}</span>`;
 let clients=[],online=()=>clients.some(c=>c.connected);
 function net(sub,cb){clients=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:2000,connectTimeout:7000,keepalive:20,clientId:'qz'+rnd(12)});c.on('connect',()=>c.subscribe(sub));c.on('error',()=>{});c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch{return}cb(d)});return c});fire(sub,cb)}
 // Canal principal : la base Firebase de Hacko, dans une salle séparée QUIZ-XXXXX (mêmes règles d'accès).
-// état du jeu dans « combat », dernier message de chaque joueur dans « log/<id> ». Sans config, seuls les relais publics servent.
+// état du jeu dans « combat », dernier message de chaque joueur dans « log/<id> »,
+// photo dans « lex/<id> », effacée quand le joueur quitte. Les photos ne passent jamais par les relais publics. Sans config, seuls les relais publics servent.
 async function fire(sub,cb){
  const cfg=window.HACKO_FIREBASE,base='https://www.gstatic.com/firebasejs/10.12.2/';if(!cfg?.databaseURL)return;
  const js=f=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=base+f;e.onload=ok;e.onerror=no;document.head.append(e)});
@@ -2392,8 +2399,9 @@ async function fire(sub,cb){
   const db=app.database(),ref=db.ref('rooms/QUIZ-'+room);await ref.child('members/'+user.uid).set({name:'quiz'});
   const get=v=>{let d;try{d=JSON.parse(v.val())}catch{return}cb(d)};
   if(kind==='p'){await ref.child('log').remove();ref.child('log').on('child_added',get);ref.child('log').on('child_changed',get)}else ref.child('combat').on('value',get);
-  const c={connected:false,reconnect(){db.goOnline()},publish:(t,m)=>{const p=t.split('/');(p[2]==='s'?ref.child('combat'):ref.child('log/'+p[3])).set(m).catch(()=>{})}};
-  db.ref('.info/connected').on('value',v=>c.connected=v.val()===true);clients.push(c);return
+  const seePic=v=>gotPic(v.key,typeof v.val()==='string'?v.val():'');ref.child('lex').on('child_added',seePic);ref.child('lex').on('child_changed',seePic);
+  const c={connected:false,pic(id,p){const f=ref.child('lex/'+id);f.onDisconnect().remove().catch(()=>{});f.set(p).catch(()=>{})},reconnect(){db.goOnline()},publish:(t,m)=>{const p=t.split('/');(p[2]==='s'?ref.child('combat'):ref.child('log/'+p[3])).set(m).catch(()=>{})}};
+  clients.push(c);db.ref('.info/connected').on('value',v=>{c.connected=v.val()===true;if(c.connected)onUp()});return
  }catch{await new Promise(ok=>setTimeout(ok,wait))}}
 }
 const send=(t,o)=>{const m=JSON.stringify(o);clients.forEach(c=>c.connected&&c.publish(t,m))};
@@ -2407,34 +2415,46 @@ const T=r=>'quiz-noel-famille/'+r;
 const timer=()=>`<div class="time" id="time"><div class="candle"><i class="flame"></i><i class="wax"></i><i class="dish"></i></div><b></b></div>`;
 let lastS=-1;const drawTime=(left,dur,snd)=>{const e=$('#time');if(!e)return;const s=Math.max(0,Math.ceil(left/1000));e.style.setProperty('--p',Math.max(0,Math.min(1,left/dur/1000)));e.lastElementChild.textContent=s;if(s!==lastS){if(snd&&s<=5)beep(s?620:300,s?.12:.6);lastS=s}};
 const head=(s,t='')=>`<div class="top"><span>${s.i>=0?`Question ${s.i+1} sur ${s.n}`:esc(s.title)}</span><span>${t}</span></div>`;
-const rank=(pl,me)=>{let pos=0;return `<ol class="rank">${pl.map((p,k)=>{if(!k||p.s!==pl[k-1].s)pos=k+1;return `<li class="${p.id===me?'me':''}"><b>${pos}</b><span>${esc(p.n)}</span>${p.g?`<small>+${+p.g}</small>`:''}<b>${+p.s}</b></li>`}).join('')}</ol>`};
-const result=s=>`<h2>${esc(s.q)}</h2>${O(s.k)?`<div class="opts">${s.o.map((o,k)=>`<div class="opt o${k} ${s.c>=0&&s.c!==k?'no':''}">${ICON[k]}<span>${esc(o)}</span><b class="n">${+s.cnt[k]||0}</b></div>`).join('')}</div>`:s.good?`<p class="big" style="font-size:34px;color:var(--gold)">${esc(s.good)}</p>`:''}${s.txt.length?`<div class="chips">${s.txt.map(a=>`<span class="chip ${a.ok?'ok':''}">${esc(a.t)} · ${esc(a.n)}${a.dup?' (en double)':''}</span>`).join('')}</div>`:''}`;
+const rank=(pl,me)=>{let pos=0;return `<ol class="rank">${pl.map((p,k)=>{if(!k||p.s!==pl[k-1].s)pos=k+1;return `<li class="${p.id===me?'me':''}"><b>${pos}</b>${av(p.id,p.n,'m')}<span>${esc(p.n)}</span>${p.g?`<small>+${+p.g}</small>`:''}<b>${+p.s}</b></li>`}).join('')}</ol>`};
+const result=s=>`<h2>${esc(s.q)}</h2>${O(s.k)?`<div class="opts">${s.o.map((o,k)=>`<div class="opt o${k} ${s.c>=0&&s.c!==k?'no':''}">${ICON[k]}<span>${esc(o)}</span><b class="n">${+s.cnt[k]||0}</b></div>`).join('')}</div>`:s.good?`<p class="big" style="font-size:34px;color:var(--gold)">${esc(s.good)}</p>`:''}${s.txt.length?`<div class="chips">${s.txt.map(a=>`<span class="chip ${a.ok?'ok':''}">${av(a.id,a.n)}<span>${esc(a.t)} · ${esc(a.n)}${a.dup?' (en double)':''}</span></span>`).join('')}</div>`:''}`;
 // ================= JOUEUR / TÉLÉ
 function player(room,tv){if(tv)document.body.classList.add('tv');
- const id=load('qz-id')||rnd(10);store('qz-id',id);let name=load('qz-name',''),s=null,seen=0,dl=0,dk='',mine=null,key='',draft='';
+ const id=load('qz-id')||rnd(10);store('qz-id',id);let name=load('qz-name',''),pic=load('qz-pic',''),s=null,seen=0,dl=0,dk='',mine=null,key='',draft='';
  mine=load('qz-mine-'+room,null);
- const topic=T(room)+'/p/'+id,push=()=>{if(!tv&&name)send(topic,{id,n:name,...(mine&&s&&mine.r===s.r?{r:mine.r,m:mine.m,a:mine.a,late:mine.late}:{})})};
+ if(pic)pics[id]=pic;const sendPic=()=>{if(!tv&&name)clients.forEach(c=>c.connected&&c.pic?.(id,pic))};onUp=sendPic;onPic=()=>draw();const topic=T(room)+'/p/'+id,push=()=>{if(!tv&&name)send(topic,{id,n:name,...(mine&&s&&mine.r===s.r?{r:mine.r,m:mine.m,a:mine.a,late:mine.late}:{})})};
  const answer=(a,late)=>{mine={r:s.r,m:Date.now(),a,late};store('qz-mine-'+room,mine);push();draw()};
  net(T(room)+'/s',d=>{if(!d||!(d.v>(s?.v||0)))return;s=d;seen=Date.now();
   const k=d.r+'/'+d.x;if(d.ph==='q'){const e=Date.now()+d.left;if(k!==dk){dk=k;dl=e}else dl=Math.min(dl,e)}
   if(d.ph==='closed')flush();draw()});
  const flush=()=>{const t=$('#own')?.value.trim();if(t&&s&&(!mine||mine.r!==s.r))answer({t:t.slice(0,80)},true)};
+ // Cadrage : la photo est réduite à 160 px sur le téléphone avant tout envoi.
+ function crop(){const cv=$('#cv'),x=cv.getContext('2d'),zo=$('#zo'),msg=$('#pm');let im=null,cx=0,cy=0;
+  const paint=()=>{x.fillStyle='#ffc9c4';x.fillRect(0,0,160,160);if(!im)return;const w=im.naturalWidth,h=im.naturalHeight,z=Math.min(w,h)/zo.value;cx=Math.max(z/2,Math.min(w-z/2,cx));cy=Math.max(z/2,Math.min(h-z/2,cy));x.drawImage(im,cx-z/2,cy-z/2,z,z,0,0,160,160)};
+  const open=(src,edit)=>{const i=new Image();i.onload=()=>{im=i;cx=i.naturalWidth/2;cy=i.naturalHeight*(i.naturalHeight>i.naturalWidth?.42:.5);zo.value=1;$('#zl').hidden=!edit;$('#nop').hidden=false;msg.textContent='';paint();if(edit)keep()};i.onerror=()=>msg.textContent='Cette photo ne s’ouvre pas. Essaie avec une autre.';i.src=src};
+  const keep=()=>{pic=cv.toDataURL('image/jpeg',.75)};
+  paint();if(pic)open(pic);
+  $('#ph').onchange=e=>{const f=e.target.files[0];if(f)open(URL.createObjectURL(f),true);e.target.value=''};
+  zo.oninput=()=>{paint();keep()};
+  $('#nop').onclick=()=>{im=null;pic='';$('#zl').hidden=$('#nop').hidden=true;paint()};
+  let p=null;cv.onpointerdown=e=>{if(!im||$('#zl').hidden)return;p=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!p)return;const k=Math.min(im.naturalWidth,im.naturalHeight)/zo.value/cv.clientWidth;cx-=(e.clientX-p[0])*k;cy-=(e.clientY-p[1])*k;p=[e.clientX,e.clientY];paint();keep()};
+  cv.onpointerup=cv.onpointercancel=()=>p=null}
  function draw(){
   const m=mine&&s&&mine.r===s.r?mine:null,wait=!s||Date.now()-seen>9000;
-  const k=!tv&&!name?'join':JSON.stringify([wait,online(),s&&[s.ph,s.r,s.ph==='q'?tv?Object.keys(s.done).length:[m,s.done[id]===m?.m]:[s.pl,s.txt,s.cnt,s.cats]]]);
+  const k=!tv&&!name?'join':JSON.stringify([wait,online(),s?.ph==='q'?0:pv,s&&[s.ph,s.r,s.ph==='q'?tv?Object.keys(s.done).length:[m,s.done[id]===m?.m]:[s.pl,s.txt,s.cnt,s.cats]]]);
   if(k===key)return;key=k;const old=$('#own')?.value;let h;
-  if(!tv&&!name)h=`${SCENE}<form id="jf" class="paper"><h2>Ton prénom ?</h2><input id="nm" maxlength="18" autocomplete="given-name" placeholder="Mamie, Léo, tonton…" required><button class="go">Rejoindre le quiz</button></form>`;
-  else if(wait)h=`${SCENE}<div class="c"><h2>${online()?'On attend l’animateur':'Connexion…'}</h2><p>${tv?'':`Tu es prêt, ${esc(name)}. `}Garde cette page ouverte.</p>${tv?'':'<button class="link" data-re>Changer de prénom</button>'}</div>`;
-  else if(s.ph==='lobby')h=tv?`<div class="c" style="display:grid;gap:16px"><h1>${esc(s.title)}</h1>${qr(room)}<p class="big code">${esc(room)}</p><p>Scannez pour jouer</p><div class="chips" style="justify-content:center">${s.pl.map(p=>`<span class="chip">${esc(p.n)}</span>`).join('')}</div></div>`:`${SCENE}<div class="c"><h1>${esc(s.title)}</h1><p>${esc(name)}, tu es dans la partie. Ça commence bientôt !</p><button class="link" data-re>Changer de prénom</button></div>`;
-  else if(s.ph==='pick')h=`${head(s)}<h1>Quel thème ?</h1>${s.who?`<p class="big" style="font-size:26px;color:var(--gold)">${esc(s.who)}, à toi de choisir !</p>`:'<p>Dites votre préférence à l’animateur.</p>'}<div class="opts">${s.cats.map((c,j)=>`<div class="opt ${cc(j)}">${ICON[j%4]}<span>${esc(c)}</span></div>`).join('')}</div>`;
+  if(!tv&&!name)h=`${SCENE}<form id="jf" class="paper"><h2>Ton prénom ?</h2><input id="nm" maxlength="18" autocomplete="given-name" value="${esc(load('qz-name',''))}" placeholder="Mamie, Léo, tonton…" required><div class="pick"><canvas id="cv" width="160" height="160" role="img" aria-label="Aperçu de ta photo"></canvas><div class="grow" style="display:grid;gap:8px"><div class="row"><input type="file" id="ph" accept="image/*"><label class="b" for="ph">${pic?'Changer la photo':'Ajouter une photo'}</label><button type="button" id="nop" ${pic?'':'hidden'}>Enlever</button></div><label class="f" id="zl" hidden>Zoom (glisse la photo pour la cadrer)<input type="range" id="zo" min="1" max="4" step="0.02" value="1"></label><p class="small" id="pm" role="status">${pic?'':'Facultatif'}</p></div></div><button class="go">Rejoindre le quiz</button></form>`;
+  else if(wait)h=`${SCENE}<div class="c"><h2>${online()?'On attend l’animateur':'Connexion…'}</h2><p>${tv?'':`Tu es prêt, ${esc(name)}. `}Garde cette page ouverte.</p>${tv?'':'<button class="link" data-re>Changer de prénom ou de photo</button>'}</div>`;
+  else if(s.ph==='lobby')h=tv?`<div class="c" style="display:grid;gap:16px"><h1>${esc(s.title)}</h1>${qr(room)}<p class="big code">${esc(room)}</p><p>Scannez pour jouer</p><div class="chips" style="justify-content:center">${s.pl.map(p=>`<span class="chip">${av(p.id,p.n)}${esc(p.n)}</span>`).join('')}</div></div>`:`<div class="c" style="display:grid;gap:16px"><h1>${esc(s.title)}</h1>${av(id,name,'xl')}<p>${esc(name)}, tu es dans la partie. Ça commence bientôt !</p><button class="link" data-re>Changer de prénom ou de photo</button></div>`;
+  else if(s.ph==='pick')h=`${head(s)}<h1>Quel thème ?</h1>${s.who?`<p class="big" style="font-size:26px;color:var(--gold)">${av(s.wid,s.who,'m')} ${esc(s.who)}, à toi de choisir !</p>`:'<p>Dites votre préférence à l’animateur.</p>'}<div class="opts">${s.cats.map((c,j)=>`<div class="opt ${cc(j)}">${ICON[j%4]}<span>${esc(c)}</span></div>`).join('')}</div>`;
   else if(s.ph==='read')h=`${head(s)}<p>${esc(s.cat)}</p><h2>${esc(s.q)}</h2><p>Écoutez bien, le chrono va partir…</p>`;
   else if(s.ph==='q'){h=`${head(s,tv?`Réponses reçues : ${Object.keys(s.done).length}`:'')}<div class="ask"><h2>${esc(s.q)}</h2>${timer()}</div>${O(s.k)?`<div class="opts">${s.o.map((o,j)=>`<button class="opt o${j} ${m?(m.a.o===j?'sel':'no'):''}" data-o="${j}" ${tv?'disabled style="opacity:1"':''}>${ICON[j]}<span>${esc(o)}</span></button>`).join('')}</div>`:''}${s.k!=='mc'&&!tv?`<form id="of" class="paper"><label class="f" for="own">${{mix:'Ou écris ta réponse',num:'Ton chiffre : le plus proche marque le plus',uniq:'Une réponse que personne d’autre n’aura'}[s.k]||'Écris ta réponse'}</label><input id="own" ${s.k==='num'?'inputmode="numeric"':''} maxlength="80" autocomplete="off" enterkeyhint="send"><button class="go">Envoyer</button></form>`:''}<p class="c" aria-live="polite">${m?(s.done[id]===m.m?`Réponse enregistrée${m.a.t?` : « ${esc(m.a.t)} »`:''}. Tu peux encore changer.`:'Envoi…'):''}</p>`}
   else if(s.ph==='closed')h=`${head(s)}<h2>${esc(s.q)}</h2><p>${tv||m?'Temps écoulé ! Suspense…':'Temps écoulé, tu n’as pas répondu à celle-ci.'}</p>`;
   else if(s.ph==='reveal'){const p=s.pl.find(p=>p.id===id);h=`${head(s,p?`${p.s} pts`:'')}${tv||s.poll?'':`<h1 style="color:var(--gold)">${p?.g?`${s.k==='num'&&p.g<1000?'Presque':'Bravo'} ! +${p.g}`:m?'Raté !':'Pas de réponse'}</h1>`}${result(s)}`}
-  else h=`<h1>${s.ph==='end'?`${esc(s.pl[0]?.n||'')} gagne le quiz !`:'Classement'}</h1>${rank(s.pl,id)}`;
-  app.innerHTML=h;const own=$('#own');if(own){own.value=m?.a.t??old??'';}lastS=-1;tick()
+  else h=`${s.ph==='end'&&s.pl[0]?av(s.pl[0].id,s.pl[0].n,'xl'):''}<h1 ${s.ph==='end'?'class="c"':''}>${s.ph==='end'?`${esc(s.pl[0]?.n||'')} gagne le quiz !`:'Classement'}</h1>${rank(s.pl,id)}`;
+  app.innerHTML=h;if(k==='join')crop();const own=$('#own');if(own){own.value=m?.a.t??old??'';}lastS=-1;tick()
  }
- app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='jf'){name=$('#nm').value.trim().slice(0,18);if(name){store('qz-name',name);push();draw()}}else{const t=$('#own').value.trim();if(t&&s.ph==='q'&&Date.now()<dl){$('#own').blur();answer({t})}}});
+ app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='jf'){name=$('#nm').value.trim().slice(0,18);if(name){store('qz-name',name);store('qz-pic',pic);gotPic(id,pic);sendPic();push();draw()}}else{const t=$('#own').value.trim();if(t&&s.ph==='q'&&Date.now()<dl){$('#own').blur();answer({t})}}});
  app.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!tv&&s.ph==='q'&&Date.now()<dl)answer({o:+b.dataset.o});if(e.target.closest('[data-re]')){name='';draw()}});
  const tick=()=>{if(s?.ph==='q'){const l=dl-Date.now();drawTime(l,s.dur,tv);if(l<=0){flush();app.querySelectorAll('button,input').forEach(b=>b.disabled=true)}}};
  setInterval(()=>{tick();draw()},250);
@@ -2528,13 +2548,13 @@ function host(){
  const score=()=>{const q=cur();for(const p of Object.values(H.pl)){const a=g().ans[p.id];p.h[g().i]=a&&q.k==='num'?Math.max(0,1000-200*gap(q,a.a))||0:a&&q.k==='uniq'?(ok(q,a.a)?1000:0):a&&ok(q,a.a)?(H.speed?500+Math.round(500*(1-Math.min(1,a.ms/(g().dur*1000)))):1000):0}};
  const sum=p=>Object.values(p.h).reduce((a,b)=>a+b,0);
  const ranked=()=>Object.values(H.pl).map(p=>({id:p.id,n:p.n,s:sum(p),g:g().ph==='reveal'?p.h[g().i]||0:0})).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));
- const texts=()=>Object.entries(g().ans||{}).filter(([,a])=>a.a.o==null).map(([id,a])=>({n:H.pl[id]?.n||'?',t:a.a.t,ok:ok(cur(),a.a),...(cur().k==='uniq'?{dup:dup(a.a),v:g().ok[norm(a.a.t)]??true}:{})})).sort((a,b)=>cur().k==='num'?gap(cur(),a)-gap(cur(),b):0);
+ const texts=()=>Object.entries(g().ans||{}).filter(([,a])=>a.a.o==null).map(([id,a])=>({id,n:H.pl[id]?.n||'?',t:a.a.t,ok:ok(cur(),a.a),...(cur().k==='uniq'?{dup:dup(a.a),v:g().ok[norm(a.a.t)]??true}:{})})).sort((a,b)=>cur().k==='num'?gap(cur(),a)-gap(cur(),b):0);
  const left=()=>H.qs.map((_,i)=>i).filter(i=>!H.played.includes(i)&&!H.skip.includes(i)),total=()=>Math.min(Math.max(1,+H.max||20),H.qs.length),over=()=>H.played.length>=total()||!left().length;
  const cats=()=>{const m=new Map();for(const i of left()){const c=H.qs[i].cat||'Divers';m.set(c,(m.get(c)||0)+1)}return [...m]};
- const who=()=>{const r=ranked();return H.played.length&&r.length?r.at(-1).n:''};
+ const who=()=>{const r=ranked();return H.played.length&&r.length?r.at(-1):null};
  const one=l=>l[Math.random()*l.length|0];
  function pub(){const x=g(),ph=x.ph==='edit'?'lobby':x.ph,s={v:v=Math.max(Date.now(),v+1),ph,title:H.title,i:ph==='lobby'?-1:H.played.length-(ph==='pick'?0:1),n:total(),r:x.r,x:x.x||0,pl:ph==='q'||ph==='closed'||ph==='read'?[]:ranked(),done:{},txt:[],cnt:[]};
-  if(ph==='pick'){s.cats=cats().map(c=>c[0]);s.who=who()}
+  if(ph==='pick'){s.cats=cats().map(c=>c[0]);const w=who();s.who=w?.n||'';s.wid=w?.id}
   const q=cur();if(q&&!['lobby','pick','board','end'].includes(ph)){s.q=q.q;s.k=q.k;s.cat=q.cat||'';if(ph!=='read'){s.o=q.o;s.dur=x.dur;s.left=Math.max(0,x.end-Date.now());for(const i in x.ans)s.done[i]=x.ans[i].m}
    if(ph==='reveal'){s.c=O(q.k)?q.c:-1;s.good=q.a.split(';')[0].trim();s.cnt=q.o.map((_,k)=>Object.values(x.ans).filter(a=>a.a.o===k).length);s.txt=texts();s.poll=q.k==='num'||q.k==='uniq'?false:q.k==='txt'?!s.good&&!s.txt.some(t=>t.ok):q.c<0&&!s.txt.some(t=>t.ok)}}
   return s}
@@ -2562,17 +2582,17 @@ function host(){
  function draw(force){
   const x=g(),ph=x.ph;if(ph==='edit'){if(force||key!=='edit'){key='edit';editor()}return}
   const pl=Object.values(H.pl),grace=ph==='closed'&&Date.now()<x.end+2700,off=!online()&&Date.now()-since>9000;
-  const k=JSON.stringify([ph,x.r,x.ans,x.ok,pl.map(p=>[p.id,p.n,Date.now()-p.at<15000]),grace,peek,mute,online(),off]);
+  const k=JSON.stringify([ph,x.r,x.ans,x.ok,pl.map(p=>[p.id,p.n,Date.now()-p.at<15000]),grace,peek,mute,online(),off,pv]);
   if(k===key&&!force)return;key=k;const q=cur(),n=Object.keys(x.ans||{}).length,last=over();let h='',b='';
   const st=`<span class="dot ${online()?'on':''}"></span>${online()?`${pl.filter(p=>Date.now()-p.at<15000).length} en ligne`:'hors ligne'}`,s=pub(),hd=head(s,st);
-  if(ph==='lobby'){h=`<div class="top"><span>${st}</span>${btn('edit','Modifier les questions')}</div>${off?'<p class="warn">Pas de connexion au jeu. Le site doit être en ligne (pas ouvert depuis un aperçu ou un fichier) et l’appareil connecté à internet.</p>':''}<div class="c" style="display:grid;gap:14px"><h1>${esc(H.title)}</h1>${qr(H.room)}<p>Scannez, ou entrez le code</p><p class="big code">${H.room}</p><div class="row" style="justify-content:center"><button data-share>Envoyer le lien</button><button data-tv>Copier le lien télé</button></div><p id="msg" role="status"></p></div><div class="chips">${pl.map(p=>`<span class="chip" style="${Date.now()-p.at<15000?'':'opacity:.55'}">${esc(p.n)} <button data-kick="${p.id}" aria-label="Retirer ${esc(p.n)}">×</button></span>`).join('')||'<p>Les joueurs apparaîtront ici.</p>'}</div>`;b=btn('fresh',`Commencer (${total()} questions)`,'go',H.qs.length?'':'disabled')}
-  else if(ph==='pick'){const w=who();h=`${hd}<h1>Quel thème ?</h1><p>${w?`${esc(w)} est en bas du classement : à lui ou elle de choisir.`:'Demandez à la famille, puis touchez le thème.'}</p><div class="opts">${cats().map(([c,n],j)=>`<button class="opt ${cc(j)}" data-cat="${esc(c)}">${ICON[j%4]}<span>${esc(c)}</span><b class="n">${n}</b></button>`).join('')}</div>`;b=btn('luck','Au hasard','go')}
+  if(ph==='lobby'){h=`<div class="top"><span>${st}</span>${btn('edit','Modifier les questions')}</div>${off?'<p class="warn">Pas de connexion au jeu. Le site doit être en ligne (pas ouvert depuis un aperçu ou un fichier) et l’appareil connecté à internet.</p>':''}<div class="c" style="display:grid;gap:14px"><h1>${esc(H.title)}</h1>${qr(H.room)}<p>Scannez, ou entrez le code</p><p class="big code">${H.room}</p><div class="row" style="justify-content:center"><button data-share>Envoyer le lien</button><button data-tv>Copier le lien télé</button></div><p id="msg" role="status"></p></div><div class="chips">${pl.map(p=>`<span class="chip" style="${Date.now()-p.at<15000?'':'opacity:.55'}">${av(p.id,p.n)}${esc(p.n)} <button data-kick="${p.id}" aria-label="Retirer ${esc(p.n)}">×</button></span>`).join('')||'<p>Les joueurs apparaîtront ici.</p>'}</div>`;b=btn('fresh',`Commencer (${total()} questions)`,'go',H.qs.length?'':'disabled')}
+  else if(ph==='pick'){const w=who();h=`${hd}<h1>Quel thème ?</h1><p>${w?`${av(w.id,w.n,'m')} ${esc(w.n)} est en bas du classement : à lui ou elle de choisir.`:'Demandez à la famille, puis touchez le thème.'}</p><div class="opts">${cats().map(([c,n],j)=>`<button class="opt ${cc(j)}" data-cat="${esc(c)}">${ICON[j%4]}<span>${esc(c)}</span><b class="n">${n}</b></button>`).join('')}</div>`;b=btn('luck','Au hasard','go')}
   else if(ph==='read'){h=`${hd}<p>${esc(q.cat)}</p><h2>${esc(q.q)}</h2><p>Lisez la question à voix haute. Les réponses s’affichent au départ du chrono.</p>`;b=btn('run',`Lancer les ${x.dur} secondes`,'go')}
-  else if(ph==='q'){h=`${hd}<div class="ask"><h2>${esc(q.q)}</h2>${timer()}</div>${O(q.k)?`<div class="opts">${q.o.map((o,j)=>`<div class="opt o${j}">${ICON[j]}<span>${esc(o)}</span></div>`).join('')}</div>`:''}<h2>${n} sur ${pl.length} ont répondu</h2><div class="chips">${pl.map(p=>`<span class="chip ${x.ans[p.id]?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;b=btn('plus','+10 s')+btn('close',n&&n>=pl.length?'Tout le monde a répondu':'Arrêter le chrono','go')}
+  else if(ph==='q'){h=`${hd}<div class="ask"><h2>${esc(q.q)}</h2>${timer()}</div>${O(q.k)?`<div class="opts">${q.o.map((o,j)=>`<div class="opt o${j}">${ICON[j]}<span>${esc(o)}</span></div>`).join('')}</div>`:''}<h2>${n} sur ${pl.length} ont répondu</h2><div class="chips">${pl.map(p=>`<span class="chip ${x.ans[p.id]?'ok':''}">${av(p.id,p.n)}${esc(p.n)}</span>`).join('')}</div>`;b=btn('plus','+10 s')+btn('close',n&&n>=pl.length?'Tout le monde a répondu':'Arrêter le chrono','go')}
   else if(ph==='closed'){const t=[...new Map(texts().map(t=>[norm(t.t),t])).entries()];h=`${hd}<h2>${esc(q.q)}</h2><p>${n} réponse${n>1?'s':''} reçue${n>1?'s':''}.</p>${t.length&&q.k!=='num'?`<div class="paper"><b>${q.k==='uniq'?'Décochez les réponses fausses. Les doublons ne marquent rien.':'Réponses écrites : cochez celles qui comptent'}</b>${t.map(([k,t])=>`<label class="judge"><input type="checkbox" data-ok="${esc(k)}" ${t.v??t.ok?'checked':''}><span>${esc(t.t)}${t.dup?' (en double)':''}</span></label>`).join('')}</div>`:''}<div>${btn('peek',peek?`Réponse : ${esc((O(q.k)&&q.o[q.c])||q.a||(q.k==='uniq'?'toute réponse juste et unique':'aucune, c’est un vote'))}`:'Voir la bonne réponse en secret')}</div>`;b=btn('reveal',grace?'Dernières réponses…':'Révéler la réponse','go',grace?'disabled':'')}
   else if(ph==='reveal'){const t=[...new Map(s.txt.map(t=>[norm(t.t),t])).entries()];h=hd+result(s)+`${t.length&&q.k!=='num'?`<details class="paper"><summary>Corriger les réponses écrites</summary><div>${t.map(([k,t])=>`<label class="judge"><input type="checkbox" data-ok="${esc(k)}" ${t.v??t.ok?'checked':''}><span>${esc(t.t)}${t.dup?' (en double)':''}</span></label>`).join('')}</div></details>`:''}`;b=btn('board','Classement')+btn('next',last?'Résultat final':'Question suivante','go')}
   else if(ph==='board'){h=`${hd}<h1>Classement</h1>${rank(ranked())}`;b=btn('back','Retour')+btn('next',last?'Résultat final':'Question suivante','go')}
-  else{const r=ranked();h=`${SCENE}<h1>${esc(r[0]?.n||'Personne')} gagne le quiz !</h1>${rank(r)}`;b=btn('quit','Nouvelle partie','go')}
+  else{const r=ranked();h=`${r[0]?av(r[0].id,r[0].n,'xl'):SCENE}<h1 class="c">${esc(r[0]?.n||'Personne')} gagne le quiz !</h1>${rank(r)}`;b=btn('quit','Nouvelle partie','go')}
   if(!['lobby','end'].includes(ph))h+=`<div class="row">${ph==='pick'?'':ph!=='read'?btn('again','Rejouer la question','link'):btn('pass','Passer cette question','link')}${btn('mute',mute?'Remettre le son':'Couper le son','link')}<button class="link" data-stop>Arrêter la partie</button></div>`;
   app.innerHTML=h+bar(b);lastS=-1;tick()}
  const themes=()=>[...new Set(H.qs.map(q=>q.cat||'Divers'))];
@@ -2596,6 +2616,7 @@ function host(){
   else if('exp'in d){const t=JSON.stringify({title:H.title,qs:H.qs});$('#io').value=t;copy(t,'Questions copiées.')}
   else if('imp'in d){try{const o=JSON.parse($('#io').value);if(!Array.isArray(o.qs)||!o.qs.length)throw 0;H.qs=o.qs.map(q=>({q:String(q.q||''),o:(q.o||[]).slice(0,4).map(String),c:Number.isInteger(q.c)?q.c:-1,k:['mc','mix','txt','num','uniq'].includes(q.k)?q.k:'mc',a:String(q.a||''),d:+q.d||30,cat:String(q.cat||'')}));H.title=String(o.title||H.title);open=-1;save();editor()}catch{$('#msg').textContent='Ce texte ne vient pas du bouton « Copier mes questions ».'}}
  });
+ onPic=()=>{if(g().ph!=='edit')draw()};
  const tick=()=>{const x=g();if(x.ph==='q'){drawTime(x.end-Date.now(),x.dur,true);if(Date.now()>=x.end){A.close();upd()}}};
  let n=0;setInterval(()=>{tick();if(g().ph!=='edit')draw();if(dirty||++n%6===0){if(dirty)save();dirty=false;cast()}},250);
  draw(true)
