@@ -2799,12 +2799,112 @@ txt('Qui a le plus de chances d’avoir déjà deviné tous ses cadeaux ?',''),
 txt('Qui est le plus mauvais joueur de la famille ?','')]
 }).flatMap(([cat,l])=>l.map(q=>({...q,cat})));
 DEF.push(...DEF2);
+// Lot 3
+const DEF3=[
+M('D’après l’historien belge Pierre Leclercq, dans quelle ville sont nées les frites ?','Paris','Bruxelles','Namur','Lille'),
+M('Dans un sondage CSA de 2024, quel était le dessert préféré des Français ?','La crêpe','La tarte aux fruits','Le brownie','Le tiramisu'),
+M('Quel fromage les Français achètent-ils le plus pour la maison ?','L’emmental','Le camembert','Le comté','Le fromage à raclette'),
+M('De quelle ville vient le kipferl, l’ancêtre du croissant ?','Vienne','Paris','Istanbul','Prague'),
+M('Dans quel pays a été inventée la pizza hawaïenne, à l’ananas ?','Le Canada','Les États-Unis','L’Italie','L’Australie'),
+M('De quel pays vient le tiramisu ?','L’Italie','L’Espagne','Le Portugal','La Grèce'),
+M('De quel pays viennent les pastéis de nata ?','Le Portugal','Le Brésil','L’Espagne','L’Italie'),
+M('De quel pays vient la paella ?','L’Espagne','Le Portugal','Le Mexique','L’Italie'),
+M('De quel pays vient la fondue au fromage ?','La Suisse','L’Autriche','La Belgique','Le Luxembourg'),
+M('De quel pays vient la poutine, frites, fromage et sauce brune ?','Le Canada','La Russie','La Belgique','Les Pays-Bas'),
+M('De quel pays vient le goulasch ?','La Hongrie','La Pologne','La Russie','La Suède'),
+M('De quel pays vient la soupe phở ?','Le Vietnam','Le Japon','La Thaïlande','La Chine'),
+M('De quel pays vient le kimchi ?','La Corée','Le Japon','La Chine','Le Vietnam'),
+M('De quel pays vient le mochi ?','Le Japon','La Chine','La Corée','La Thaïlande'),
+M('De quel pays vient le pad thaï ?','La Thaïlande','Le Vietnam','L’Inde','L’Indonésie'),
+M('De quel pays vient le guacamole ?','Le Mexique','L’Espagne','Le Pérou','Le Brésil'),
+M('De quel pays vient le gaspacho ?','L’Espagne','Le Mexique','L’Italie','Le Portugal'),
+M('De quel pays vient le tzatziki ?','La Grèce','L’Italie','Le Maroc','La Croatie'),
+M('De quel pays vient le brownie ?','Les États-Unis','Le Royaume-Uni','L’Australie','La Belgique'),
+M('De quel pays vient le gâteau appelé forêt-noire ?','L’Allemagne','La Suisse','La Pologne','Le Danemark'),
+M('Quel pays a le haggis, la panse de brebis farcie, pour plat national ?','L’Écosse','L’Irlande','Le pays de Galles','L’Islande'),
+M('De quelle ville italienne vient la pizza margherita ?','Naples','Rome','Milan','Venise'),
+M('De quelle ville vient la bouillabaisse ?','Marseille','Nice','Bordeaux','La Rochelle'),
+M('De quelle ville viennent les canelés ?','Bordeaux','Lyon','Nantes','Toulouse'),
+M('De quelle ville viennent les calissons ?','Aix-en-Provence','Montélimar','Avignon','Nîmes'),
+M('De quelle région vient le kouign-amann ?','La Bretagne','La Normandie','L’Alsace','Le Pays basque'),
+M('De quelle région vient la flammekueche ?','L’Alsace','La Bretagne','La Picardie','L’Auvergne'),
+M('Quel fromage met-on dans la tartiflette ?','Du reblochon','Du comté','Du morbier','De la raclette'),
+M('Quel fruit met-on traditionnellement dans le far breton ?','Des pruneaux','Des pommes','Des cerises','Des abricots'),
+M('Quel fruit trouve-t-on dans une tarte Tatin ?','La pomme','La poire','La prune','L’abricot'),
+M('Quel fromage met-on dans le tiramisu ?','Du mascarpone','De la ricotta','De la mozzarella','Du gorgonzola'),
+M('Quel ingrédient ne met-on pas dans la carbonara italienne traditionnelle ?','De la crème','De l’œuf','Du poivre','Du fromage'),
+M('Avec quoi fait-on le houmous ?','Des pois chiches','Des lentilles','Des fèves','Des haricots blancs'),
+M('Avec quoi fait-on la tapenade ?','Des olives','Des aubergines','Des poivrons','Des tomates séchées'),
+M('Quelle herbe trouve-t-on dans le pesto à la génoise ?','Le basilic','Le persil','La menthe','La coriandre'),
+M('Quel fruit à coque trouve-t-on dans le Nutella ?','La noisette','L’amande','La noix','La pistache'),
+M('De quel poisson vient le caviar ?','L’esturgeon','Le saumon','Le thon','La truite'),
+M('Avec quelle pâte fait-on les profiteroles ?','La pâte à choux','La pâte feuilletée','La pâte brisée','La pâte à brioche'),
+M('Quelle partie de l’œuf utilise-t-on pour faire des meringues ?','Le blanc','Le jaune','L’œuf entier','La coquille'),
+M('Le gâteau Paris-Brest rend hommage à quoi ?','Une course de vélo','Un train','Un bateau','Une bataille'),
+M('Que veut dire « tiramisu » en italien ?','Remonte-moi le moral','Petit nuage','Café au lait','Gâteau de ma mère'),
+num('En quelle année a été lancé le Nutella ?','1964'),
+num('En quelle année a été créé le Coca-Cola ?','1886'),
+uniq('Citez un dessert que les autres joueurs ne diront pas'),
+uniq('Citez un plat français que les autres joueurs ne diront pas'),
+uniq('Citez un plat italien que les autres joueurs ne diront pas'),
+uniq('Citez une garniture de pizza que les autres joueurs ne diront pas'),
+uniq('Citez un parfum de glace que les autres joueurs ne diront pas'),
+uniq('Citez un légume que les autres joueurs ne diront pas'),
+Q('Votre bûche de Noël préférée ?',['Au chocolat','Glacée','Aux fruits','Au café'],-1,'mix'),
+txt('Qui cuisine le mieux dans la famille ?',''),
+txt('Qui se resservira le plus de fois ce soir ?','')
+].map(q=>({...q,cat:'Plats et desserts'}));
+DEF3.push(...[
+M('D’un point de vue botanique, la tomate est…','Un fruit','Une racine','Une feuille','Une fleur'),
+M('Quel fruit fait-on sécher pour obtenir des pruneaux ?','La prune','Le raisin','La figue','L’abricot'),
+M('Quel légume fait pleurer quand on le coupe ?','L’oignon','La carotte','Le navet','Le concombre'),
+M('Quelle partie de la carotte mange-t-on ?','La racine','La tige','Le fruit','La fleur'),
+M('Que mange-t-on dans l’artichaut ?','Un bouton de fleur','Un fruit','Une racine','Une graine'),
+M('Quel fruit vient du dattier ?','La datte','La figue','La mangue','La noix de coco'),
+M('Quel fruit porte ses graines à l’extérieur ?','La fraise','La framboise','Le kiwi','La myrtille'),
+M('De quel pays vient le kiwi à l’origine ?','La Chine','La Nouvelle-Zélande','L’Australie','Le Brésil'),
+M('De quel continent vient la pomme de terre ?','L’Amérique','L’Europe','L’Afrique','L’Asie'),
+M('Quel fruit pousse sur le chêne ?','Le gland','La châtaigne','La noisette','La faîne'),
+M('Quel arbre donne les olives ?','L’olivier','Le laurier','Le cyprès','Le tilleul'),
+M('Quel arbre perd ses aiguilles en hiver ?','Le mélèze','Le sapin','L’épicéa','Le pin'),
+M('Quel arbre a une écorce blanche qui se détache ?','Le bouleau','Le chêne','Le noyer','Le cerisier'),
+M('Quelle feuille d’arbre est sur le drapeau du Canada ?','L’érable','Le chêne','Le platane','Le hêtre'),
+M('Avec la sève de quel arbre fait-on un sirop célèbre au Québec ?','L’érable','Le bouleau','Le pin','Le sapin'),
+M('Que mange le panda géant presque toute la journée ?','Du bambou','De l’eucalyptus','Des bananes','Des fougères'),
+M('De quelles feuilles se nourrit le koala ?','D’eucalyptus','De bambou','D’acacia','De palmier'),
+M('Quelle fleur offre-t-on le 1er mai en France ?','Le muguet','La rose','La tulipe','Le mimosa'),
+M('Quel pays est célèbre pour ses champs de tulipes ?','Les Pays-Bas','La Belgique','Le Danemark','La Suisse'),
+M('Quelle fleur suit le soleil quand elle est jeune ?','Le tournesol','La marguerite','Le coquelicot','Le lys'),
+M('Quelle fleur trouve-t-on dans les célèbres tableaux de Monet à Giverny ?','Les nymphéas','Les tournesols','Les iris','Les pivoines'),
+M('Quelle fleur violette fait la réputation de la Provence ?','La lavande','La violette','Le lilas','La glycine'),
+M('Quelle épice vient du pistil d’un crocus ?','Le safran','Le curcuma','Le paprika','La cannelle'),
+M('De quelle partie de l’arbre vient la cannelle ?','L’écorce','La racine','La feuille','La fleur'),
+M('De quelle plante vient la vanille ?','Une orchidée','Un palmier','Un cactus','Un rosier'),
+M('De quelle plante vient la tequila ?','L’agave','La canne à sucre','Le maïs','Le riz'),
+M('Que devient la fleur de pissenlit quand on souffle dessus ?','Des graines qui s’envolent','Des feuilles','Des épines','Du pollen bleu'),
+M('Combien de feuilles a un trèfle porte-bonheur ?','4','3','5','6'),
+M('Quel gaz les plantes absorbent-elles pour la photosynthèse ?','Le dioxyde de carbone','L’oxygène','L’azote','L’hélium'),
+M('Quelle plante carnivore se referme comme un piège ?','La dionée','La fougère','L’ortie','Le lierre'),
+M('Quelle espèce d’arbre est la plus haute du monde ?','Le séquoia à feuilles d’if','Le baobab','Le chêne','Le sapin de Nordmann'),
+M('Sur quel type de plante pousse le raisin ?','La vigne','Un palmier','Un cactus','Un buisson de ronces'),
+M('Quel légume orange est la star d’Halloween ?','La citrouille','La carotte','Le poivron','La patate douce'),
+M('De quelle couleur est l’intérieur d’une pastèque classique bien mûre ?','Rouge','Jaune','Vert','Violet'),
+txt('Comment s’appelle l’arbre qui donne les châtaignes ?','Châtaignier'),
+txt('Quelle fleur effeuille-t-on en disant « un peu, beaucoup, passionnément » ?','Marguerite; pâquerette'),
+uniq('Citez un fruit que les autres joueurs ne diront pas'),
+uniq('Citez un légume vert que les autres joueurs ne diront pas'),
+uniq('Citez une fleur que les autres joueurs ne diront pas'),
+uniq('Citez un arbre que les autres joueurs ne diront pas'),
+uniq('Citez un fruit rouge que les autres joueurs ne diront pas'),
+uniq('Citez une épice ou une herbe aromatique que les autres joueurs ne diront pas')
+].map(q=>({...q,cat:'Végétal'})));
+DEF.push(...DEF3);
 function host(){
- const H=load('qz-host2',null)||{room:rnd(5),title:'Quiz de Noël',speed:true,mode:'theme',max:20,played:[],skip:[],dv:2,qs:DEF,pl:{},g:{ph:'edit',i:-1}};
+ const H=load('qz-host2',null)||{room:rnd(5),title:'Quiz de Noël',speed:true,mode:'theme',max:20,played:[],skip:[],dv:3,qs:DEF,pl:{},g:{ph:'edit',i:-1}};
  H.past??=[];
- if((H.dv||1)<2){ // quiz déjà enregistré : on garde les réglages et les questions perso, on ajoute le lot 2
-  const old=H.qs.find(q=>q.q==='Citez un Pokémon, différent des autres joueurs');if(old){old.q=DEF2.find(q=>q.cat==='Pokémon').q;old.cat='Pokémon'}
-  const have=new Set(H.qs.map(q=>q.q));H.qs.push(...DEF2.filter(q=>!have.has(q.q)));H.dv=2;store('qz-host2',H)}
+ if((H.dv||1)<3){ // quiz déjà enregistré : on garde les réglages et les questions perso, on ajoute les lots manquants
+  const old=H.qs.find(q=>q.q==='Citez un Pokémon, différent des autres joueurs');if(old&&(H.dv||1)<2){old.q=DEF2.find(q=>q.cat==='Pokémon').q;old.cat='Pokémon'}
+  const have=new Set(H.qs.map(q=>q.q));H.qs.push(...[...((H.dv||1)<2?DEF2:[]),...DEF3].filter(q=>!have.has(q.q)));H.dv=3;store('qz-host2',H)}
  const save=()=>store('qz-host2',H),g=()=>H.g,topic=T(H.room)+'/s';let key='',dirty=false,peek=false,open=-1,filt='',since=Date.now(),v=0;
  const cur=()=>H.qs[g().i],dup=a=>Object.values(g().ans).filter(b=>b.a.o==null&&near(norm(b.a.t),norm(a.t))).length>1,gap=(q,a)=>Math.abs(parseFloat(String(a.t).replace(',','.').replace(/[^\d.-]/g,''))-parseFloat(q.a)),ok=(q,a)=>{if(a.o!=null)return a.o===q.c;const n=norm(a.t);if(q.k==='num')return gap(q,a)===0;if(q.k==='uniq')return (g().ok[n]??true)&&!dup(a);if(n in g().ok)return g().ok[n];return [...q.a.split(';'),q.k==='mix'?q.o[q.c]||'':''].map(norm).some(x=>x&&near(x,n))};
  const score=()=>{const q=cur();for(const p of Object.values(H.pl)){const a=g().ans[p.id];p.h[g().i]=a&&q.k==='num'?Math.max(0,1000-200*gap(q,a.a))||0:a&&q.k==='uniq'?(ok(q,a.a)?1000:0):a&&ok(q,a.a)?(H.speed?500+Math.round(500*(1-Math.min(1,a.ms/(g().dur*1000)))):1000):0}};
