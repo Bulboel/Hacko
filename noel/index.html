@@ -58,6 +58,7 @@ label.f{display:grid;gap:4px;font-weight:700;font-size:15px}
 @media(min-width:900px){.tv main{width:min(100%,1180px);padding-block:36px}.tv h2{font-size:58px}.tv h1{font-size:72px}.tv .top{font-size:24px}.tv .opt{min-height:112px;font-size:34px}.tv .opt svg{width:52px;height:52px}.tv .opt b.n{font-size:40px}.tv .time{zoom:1.5}.tv .chip{font-size:24px}.tv .rank li{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
+<script src="../firebase-config.js"></script>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2377,7 +2378,24 @@ const SCENE=`<svg class="scene" viewBox="0 0 800 330" role="img" aria-label="Un 
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|un|une|des|du|de|en|the) /,'');
 const near=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i]&&i<a.length)i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)};
 let clients=[],online=()=>clients.some(c=>c.connected);
-function net(sub,cb){clients=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:2000,connectTimeout:7000,keepalive:20,clientId:'qz'+rnd(12)});c.on('connect',()=>c.subscribe(sub));c.on('error',()=>{});c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch{return}cb(d)});return c})}
+function net(sub,cb){clients=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:2000,connectTimeout:7000,keepalive:20,clientId:'qz'+rnd(12)});c.on('connect',()=>c.subscribe(sub));c.on('error',()=>{});c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch{return}cb(d)});return c});fire(sub,cb)}
+// Canal principal : la base Firebase de Hacko, dans une salle séparée QUIZ-XXXXX (mêmes règles d'accès).
+// état du jeu dans « combat », dernier message de chaque joueur dans « log/<id> ». Sans config, seuls les relais publics servent.
+async function fire(sub,cb){
+ const cfg=window.HACKO_FIREBASE,base='https://www.gstatic.com/firebasejs/10.12.2/';if(!cfg?.databaseURL)return;
+ const js=f=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=base+f;e.onload=ok;e.onerror=no;document.head.append(e)});
+ const [,room,kind]=sub.match(/\/([A-Z]{5})\/(.)/);
+ for(let wait=2000;;wait=Math.min(wait*2,20000)){try{
+  if(!window.firebase?.auth||!window.firebase?.database){await js('firebase-app-compat.js');await Promise.all([js('firebase-auth-compat.js'),js('firebase-database-compat.js')])}
+  const app=firebase.apps.find(a=>a.name==='quiz')||firebase.initializeApp(cfg,'quiz'),auth=app.auth();
+  const user=await new Promise(ok=>{const off=auth.onAuthStateChanged(u=>{off();ok(u)})})||(await auth.signInAnonymously()).user;
+  const db=app.database(),ref=db.ref('rooms/QUIZ-'+room);await ref.child('members/'+user.uid).set({name:'quiz'});
+  const get=v=>{let d;try{d=JSON.parse(v.val())}catch{return}cb(d)};
+  if(kind==='p'){await ref.child('log').remove();ref.child('log').on('child_added',get);ref.child('log').on('child_changed',get)}else ref.child('combat').on('value',get);
+  const c={connected:false,reconnect(){db.goOnline()},publish:(t,m)=>{const p=t.split('/');(p[2]==='s'?ref.child('combat'):ref.child('log/'+p[3])).set(m).catch(()=>{})}};
+  db.ref('.info/connected').on('value',v=>c.connected=v.val()===true);clients.push(c);return
+ }catch{await new Promise(ok=>setTimeout(ok,wait))}}
+}
 const send=(t,o)=>{const m=JSON.stringify(o);clients.forEach(c=>c.connected&&c.publish(t,m))};
 let lock;const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();clients.forEach(c=>{if(!c.connected)try{c.reconnect()}catch{}})}});addEventListener('pointerdown',awake,{once:true});
